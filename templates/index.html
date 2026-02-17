@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice Scientifique</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 Calculatrice Scientifique</h1>
+            <p>Matrices • Dérivées • Intégrales</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="switchTab('basic')">Basique</button>
+            <button class="tab-btn" onclick="switchTab('matrix')">Matrices</button>
+            <button class="tab-btn" onclick="switchTab('calculus')">Calcul</button>
+        </nav>
+
+        <!-- Tab Basique -->
+        <div id="basic" class="tab-content active">
+            <div class="card">
+                <h2>Calcul Basique</h2>
+                <div class="input-group">
+                    <input type="text" id="basicInput" placeholder="Ex: 2 + 3 * 4" class="input-field">
+                    <button onclick="calculateBasic()" class="btn-primary">Calculer</button>
+                </div>
+                <div id="basicResult" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Tab Matrices -->
+        <div id="matrix" class="tab-content">
+            <div class="card">
+                <h2>Opérations Matricielles</h2>
+                
+                <div class="matrix-section">
+                    <h3>Matrice 1</h3>
+                    <div id="matrix1Input" class="matrix-input"></div>
+                </div>
+
+                <div class="matrix-section">
+                    <h3>Matrice 2</h3>
+                    <div id="matrix2Input" class="matrix-input"></div>
+                </div>
+
+                <div class="controls">
+                    <label>Lignes: <input type="number" id="rows" value="2" min="1" max="5" onchange="updateMatrixInputs()"></label>
+                    <label>Colonnes: <input type="number" id="cols" value="2" min="1" max="5" onchange="updateMatrixInputs()"></label>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="calculateMatrixOperation('add')" class="btn-secondary">Addition</button>
+                    <button onclick="calculateMatrixOperation('mult')" class="btn-secondary">Multiplication</button>
+                    <button onclick="calculateMatrixOperation('det')" class="btn-secondary">Déterminant</button>
+                    <button onclick="calculateMatrixOperation('inv')" class="btn-secondary">Inverse</button>
+                </div>
+
+                <div id="matrixResult" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Tab Calcul -->
+        <div id="calculus" class="tab-content">
+            <div class="card">
+                <h2>Dérivées et Intégrales</h2>
+                
+                <div class="input-group">
+                    <label>Expression (utilisez 'x' comme variable):</label>
+                    <input type="text" id="calcExpression" placeholder="Ex: x**2 + 2*x + 1" class="input-field">
+                </div>
+
+                <div class="button-group">
+                    <button onclick="calculateDerivative()" class="btn-secondary">Dérivée</button>
+                    <button onclick="calculateIntegral()" class="btn-secondary">Intégrale Indéfinie</button>
+                </div>
+
+                <div class="input-group">
+                    <label>Intégrale Définie:</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="lowerBound" placeholder="Limite inf" class="input-field" value="0">
+                        <input type="number" id="upperBound" placeholder="Limite sup" class="input-field" value="1">
+                    </div>
+                    <button onclick="calculateDefiniteIntegral()" class="btn-secondary">Calculer</button>
+                </div>
+
+                <div id="calculusResult" class="result"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Moteur prudent 🔧 | Calculatrice Scientifique v1.0</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
